@@ -57,7 +57,7 @@ def home():
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <body style="background:#101010;color:white;padding:20px;font-family:Arial">
     <h1 style="color:#D4AF37">RJ AI VIDEO EDITOR</h1>
-    <p>Mobile Video Editing Studio | V0.2</p>
+    <p>Mobile Video Editing Studio | V0.3</p>
     <form method="post" enctype="multipart/form-data">
     <h3>Upload Video</h3>
     <input type="file" name="video" accept=".mp4,.mov" required>
@@ -69,8 +69,12 @@ def home():
     <button style="background:#D4AF37;padding:16px;width:100%;border:0;border-radius:8px;font-weight:bold">
     EDIT & DOWNLOAD VIDEO
     </button>
-    </form>
+    </form><p><a href="/join" style="color:#D4AF37">JOIN MULTIPLE VIDEOS</a></p>
     </body>
     """
 
-app.run(host="0.0.0.0", port=5000, debug=False)
+from join_video import join_bp
+app.register_blueprint(join_bp)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False)
